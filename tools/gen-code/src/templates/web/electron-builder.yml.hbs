@@ -1,0 +1,57 @@
+appId: {{#if config.electron.appId}}{{config.electron.appId}}{{else}}com.{{config.package.name}}{{/if}}
+productName: {{#if config.electron.productName}}{{config.electron.productName}}{{else}}{{config.package.name}}{{/if}}
+# 全局 artifactName 配置，包含架构信息以区分不同平台包
+artifactName: ${productName}-${version}-${arch}.${ext}
+# 通过 extraMetadata 为打包的应用注入 main 字段
+extraMetadata:
+  main: ./out/main/index.js
+directories:
+  buildResources: build
+  output: dist
+# 使用白名单模式：只包含必要的文件
+files:
+  - out/**/* # electron-vite 构建输出（main/preload/renderer）
+  - package.json # 应用元数据
+  - node_modules/**/* # 生产依赖（如果有）
+  - "!node_modules/**/{CHANGELOG.md,README.md,README,readme.md,readme}" # 排除文档
+  - "!node_modules/**/{test,__tests__,tests,powered-test,example,examples}" # 排除测试
+  - "!node_modules/**/*.d.ts" # 排除 TypeScript 定义文件
+  - "!node_modules/.bin" # 排除 bin 文件夹
+  - "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}" # 排除开发文件
+  - "!.editorconfig"
+  - "!**/._*"
+  - "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}"
+  - "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}"
+  - "!**/{appveyor.yml,.travis.yml,circle.yml}"
+  - "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+win:
+  executableName: {{config.package.name}}
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+mac:
+  # 支持 ARM64 和 x64 架构，通过命令行参数 --arm64 或 --x64 指定
+  # 默认 build:mac 会根据当前系统架构构建
+  target:
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  category: public.app-category.productivity
+  electronLanguages:
+    - en
+linux:
+  target:
+    - AppImage
+    - deb
+  maintainer: your-email@example.com
+  category: Utility
+appImage:
+  artifactName: ${productName}-${version}.${ext}
+npmRebuild: false

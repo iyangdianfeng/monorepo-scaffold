@@ -1,0 +1,82 @@
+# Gen-Code Electron Configuration Example
+#
+# This file demonstrates how to configure the gen-code tool
+# to generate a web application with Electron support.
+
+# Configuration version
+version: "1.0"
+
+# List of applications to generate
+packages:
+  # Example: Web application with Electron support
+  - name: "my-electron-app"
+    type: "web"
+    outputDir: "apps/my-electron-app"
+    
+    config:
+      # Package configuration
+      package:
+        name: "@apps/my-electron-app"
+        version: "0.1.0"
+        description: "My Electron desktop application"
+        private: true
+      
+      # HTML metadata
+      html:
+        title: "My Electron App"
+        favicon: "/vite.svg"
+        lang: "en"
+      
+      # Environment variables
+      env:
+        development:
+          VITE_API_URL: "http://localhost:3001/api/"
+          VITE_APP_NAME: "My Electron App (Dev)"
+        production:
+          VITE_API_URL: "https://api.example.com/"
+          VITE_APP_NAME: "My Electron App"
+      
+      # Path aliases (optional)
+      alias:
+        "~/": "./src/"
+      
+      # Router configuration (optional)
+      router:
+        routesDir: "./src/routes"
+        outputFile: "./routes.ts"
+      
+      # Index route customization (optional)
+      indexRoute:
+        title: "Welcome"
+        description: "Welcome to My Electron App"
+      
+      # Electron configuration
+      electron:
+        enabled: true
+        appId: "com.example.myapp"
+        productName: "My Electron App"
+
+  # Example: Web-only application (without Electron)
+  - name: "my-web-app"
+    type: "web"
+    outputDir: "apps/my-web-app"
+    
+    config:
+      package:
+        name: "@apps/my-web-app"
+        version: "0.1.0"
+        description: "My web application"
+        private: true
+      
+      html:
+        title: "My Web App"
+        favicon: "/vite.svg"
+        lang: "en"
+      
+      env:
+        development:
+          VITE_API_URL: "http://localhost:3001/api/"
+        production:
+          VITE_API_URL: "/api/"
+      
+      # No electron field means Electron is disabled

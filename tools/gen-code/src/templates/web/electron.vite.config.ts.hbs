@@ -1,0 +1,63 @@
+import { defineConfig } from "electron-vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { resolve } from "path";
+
+export default defineConfig({
+  main: {
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, "electron/main/index.ts"),
+        },
+        external: ["electron"], // 关键：将 electron 标记为外部依赖
+      },
+    },
+  },
+  preload: {
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, "electron/preload/index.ts"),
+        },
+        external: ["electron"], // 关键：将 electron 标记为外部依赖
+      },
+    },
+  },
+  renderer: {
+    root: ".",
+    build: {
+      rollupOptions: {
+        input: {
+          index: resolve(__dirname, "index.html"),
+        },
+      },
+    },
+    resolve: {
+      alias: {
+{{#each config.alias}}
+        "{{@key}}": resolve(__dirname, "{{this}}"),
+{{/each}}
+      },
+    },
+    define: {
+      "process.env": {},
+      "global": "globalThis",
+    },
+    plugins: [
+      tailwindcss(),
+      tanstackRouter({
+        target: "react",
+        autoCodeSplitting: true,
+        virtualRouteConfig: "{{config.router.outputFile}}",
+        routesDirectory: "{{config.router.routesDir}}",
+      }),
+      react({
+        babel: {
+          plugins: [["babel-plugin-react-compiler"]],
+        },
+      }),
+    ],
+  },
+});

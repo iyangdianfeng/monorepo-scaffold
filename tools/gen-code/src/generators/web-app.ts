@@ -44,10 +44,35 @@ export function createWebAppGenerator(plop: NodePlopAPI) {
         { src: "eslint.config.js", dest: "eslint.config.js", static: true },
         { src: ".gitignore", dest: ".gitignore", static: true },
         { src: "src/main.tsx", dest: "src/main.tsx", static: true },
-        { src: "src/App.tsx", dest: "src/App.tsx", static: true },
         { src: "src/index.css", dest: "src/index.css", static: true },
         { src: "src/routes/root.tsx", dest: "src/routes/root.tsx", static: true },
       ];
+
+      // Conditionally add Electron files
+      if (config.type === 'web' && config.config.electron?.enabled) {
+        // Add Electron config templates
+        templateFiles.push(
+          { src: "electron.vite.config.ts.hbs", dest: "electron.vite.config.ts" },
+          { src: "electron-builder.yml.hbs", dest: "electron-builder.yml" },
+        );
+
+        // Add Electron source files
+        templateFiles.push(
+          { src: "electron/main/index.ts", dest: "electron/main/index.ts", static: true },
+          { src: "electron/preload/index.ts", dest: "electron/preload/index.ts", static: true },
+          { src: "electron/preload/index.d.ts", dest: "electron/preload/index.d.ts", static: true },
+        );
+
+        // Use Electron-aware App.tsx
+        templateFiles.push(
+          { src: "src/App.electron.tsx", dest: "src/App.tsx", static: true },
+        );
+      } else {
+        // Use standard App.tsx
+        templateFiles.push(
+          { src: "src/App.tsx", dest: "src/App.tsx", static: true },
+        );
+      }
 
       for (const file of templateFiles) {
         const sourcePath = join(templateBasePath, file.src);

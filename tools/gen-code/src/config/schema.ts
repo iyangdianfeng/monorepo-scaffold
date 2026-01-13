@@ -70,6 +70,23 @@ const IndexRouteConfigSchema = z
   .optional();
 
 /**
+ * Electron configuration schema
+ */
+const ElectronConfigSchema = z
+  .object({
+    enabled: z.boolean().default(false).describe('Enable Electron support'),
+    appId: z
+      .string()
+      .default('com.electron.app')
+      .describe('Electron app ID'),
+    productName: z
+      .string()
+      .optional()
+      .describe('Product name for Electron (defaults to package name)'),
+  })
+  .optional();
+
+/**
  * App settings schema
  */
 const AppSettingsSchema = z.object({
@@ -82,6 +99,7 @@ const AppSettingsSchema = z.object({
     .describe('Path aliases'),
   router: RouterConfigSchema,
   indexRoute: IndexRouteConfigSchema,
+  electron: ElectronConfigSchema,
 });
 
 /**
@@ -216,6 +234,7 @@ export type HtmlConfig = z.infer<typeof HtmlConfigSchema>;
 export type EnvironmentConfig = z.infer<typeof EnvironmentConfigSchema>;
 export type RouterConfig = z.infer<typeof RouterConfigSchema>;
 export type IndexRouteConfig = z.infer<typeof IndexRouteConfigSchema>;
+export type ElectronConfig = z.infer<typeof ElectronConfigSchema>;
 export type AppSettings = z.infer<typeof AppSettingsSchema>;
 export type WebAppConfig = z.infer<typeof WebAppConfigSchema>;
 export type FeatureI18nConfig = z.infer<typeof FeatureI18nConfigSchema>;

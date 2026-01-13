@@ -6,8 +6,22 @@
 {{/if}}
   "private": {{config.package.private}},
   "type": "module",
+{{#if config.electron.enabled}}
+  "main": "./electron/main/index.ts",
+{{/if}}
   "scripts": {
     "dev": "vite",
+{{#if config.electron.enabled}}
+    "dev:electron": "electron-vite dev",
+    "build:electron": "electron-vite build",
+    "build:win": "npm run build:electron && electron-builder --win --config",
+    "build:mac": "npm run build:electron && electron-builder --mac --config",
+    "build:mac:arm64": "npm run build:electron && electron-builder --mac --arm64 --config",
+    "build:mac:x64": "npm run build:electron && electron-builder --mac --x64 --config",
+    "build:mac:universal": "npm run build:electron && electron-builder --mac --universal --config",
+    "build:linux": "npm run build:electron && electron-builder --linux --config",
+    "preview:electron": "electron-vite preview",
+{{/if}}
     "build": "vite build",
     "check": "tsc -b --noEmit && eslint .",
     "lint": "eslint .",
@@ -30,6 +44,11 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
     "babel-plugin-react-compiler": "^1.0.0",
+{{#if config.electron.enabled}}
+    "electron": "catalog:electron",
+    "electron-builder": "catalog:electron",
+    "electron-vite": "catalog:electron",
+{{/if}}
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",

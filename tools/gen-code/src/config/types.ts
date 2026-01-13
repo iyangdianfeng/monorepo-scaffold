@@ -9,6 +9,7 @@ export type {
   AppConfig,
   AppSettings,
   Config,
+  ElectronConfig,
   EnvironmentConfig,
   FeatureApiConfig,
   FeatureI18nConfig,
