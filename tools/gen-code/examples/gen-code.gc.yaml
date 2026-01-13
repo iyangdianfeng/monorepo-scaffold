@@ -4,6 +4,7 @@
 # to generate frontend applications.
 
 # Configuration version
+
 version: "1.0"
 
 # List of applications to generate

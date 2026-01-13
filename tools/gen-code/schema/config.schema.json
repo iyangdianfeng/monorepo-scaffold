@@ -190,6 +190,29 @@
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "electron": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Enable Electron support",
+                            "markdownDescription": "Enable Electron support"
+                          },
+                          "appId": {
+                            "type": "string",
+                            "default": "com.electron.app",
+                            "description": "Electron app ID",
+                            "markdownDescription": "Electron app ID"
+                          },
+                          "productName": {
+                            "type": "string",
+                            "description": "Product name for Electron (defaults to package name)",
+                            "markdownDescription": "Product name for Electron (defaults to package name)"
+                          }
+                        },
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -512,6 +535,29 @@
                           }
                         },
                         "additionalProperties": false
+                      },
+                      "electron": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Enable Electron support",
+                            "markdownDescription": "Enable Electron support"
+                          },
+                          "appId": {
+                            "type": "string",
+                            "default": "com.electron.app",
+                            "description": "Electron app ID",
+                            "markdownDescription": "Electron app ID"
+                          },
+                          "productName": {
+                            "type": "string",
+                            "description": "Product name for Electron (defaults to package name)",
+                            "markdownDescription": "Product name for Electron (defaults to package name)"
+                          }
+                        },
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -659,8 +705,7 @@
         }
       },
       "required": [
-        "version",
-        "packages"
+        "version"
       ],
       "additionalProperties": false
     }

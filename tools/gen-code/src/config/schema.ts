@@ -208,23 +208,34 @@ export const AppConfigSchema = z.discriminatedUnion('type', [
 /**
  * Root configuration schema
  */
-export const ConfigSchema = z.object({
-  version: z
-    .string()
-    .regex(/^\d+\.\d+$/, {
-      message: 'Version must be in format X.Y',
-    })
-    .describe('Configuration version'),
-  packages: z
-    .array(AppConfigSchema)
-    .min(1, 'At least one package must be defined')
-    .describe('Array of packages to generate (apps or feature packages)'),
-  // Keep 'apps' for backward compatibility
-  apps: z
-    .array(AppConfigSchema)
-    .optional()
-    .describe('Deprecated: use "packages" instead'),
-});
+export const ConfigSchema = z
+  .object({
+    version: z
+      .string()
+      .regex(/^\d+\.\d+$/, {
+        message: 'Version must be in format X.Y',
+      })
+      .describe('Configuration version'),
+    packages: z
+      .array(AppConfigSchema)
+      .min(1, 'At least one package must be defined')
+      .optional()
+      .describe('Array of packages to generate (apps or feature packages)'),
+    // Keep 'apps' for backward compatibility
+    apps: z
+      .array(AppConfigSchema)
+      .optional()
+      .describe('Deprecated: use "packages" instead'),
+  })
+  .refine(
+    (data) => {
+      // At least one of 'packages' or 'apps' must be defined
+      return (data.packages && data.packages.length > 0) || (data.apps && data.apps.length > 0);
+    },
+    {
+      message: 'At least one of "packages" or "apps" must be defined with at least one item',
+    }
+  );
 
 /**
  * Inferred types from schemas

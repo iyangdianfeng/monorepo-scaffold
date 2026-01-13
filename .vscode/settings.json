@@ -8,8 +8,11 @@
     ".opencode/skill/background-task",
     "tools/ai-dev-tools-server",
     "tools/gen-openapi",
-    "tools/gen-app"
+    "tools/gen-code"
   ],
+  "yaml.schemas": {
+    "./tools/gen-code/schema/config.schema.json": "*.gc.yaml"
+  },
   "editor.tabSize": 2,
   "terminal.integrated.defaultProfile.linux": "bash",
   "workbench.editor.enablePreview": true,
