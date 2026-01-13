@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Dev Tools - Preview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <script>
+      window.CONFIG_TYPE = '[CONFIG_TYPE HERE]';
+      window.FEATURES = '[FEATURES HERE]';
+
+      // Compatibility shims
+      window.module = undefined;
+      window.global = window;
+    </script>
+    <!-- [HEAD HTML SNIPPET HERE] -->
+  </head>
+
+  <body>
+    <!-- [BODY HTML SNIPPET HERE] -->
+    <div id="ai-dev-tools-root"></div>
+    <script>
+      function __onViteAppLoadingError(event) {
+        const hostname = globalThis.location.hostname;
+        if (hostname !== 'localhost' && globalThis.CONFIG_TYPE === 'DEVELOPMENT') {
+          const message = `Failed to load the preview application.
+
+If you're accessing the dev server from a different hostname ('${hostname}'), please restart with '--host ${hostname}' or configure Vite's server.host option.`;
+          
+          console.error(message);
+          document.getElementById('ai-dev-tools-root').innerHTML =
+            `<p style="color: red; max-width: 70ch">${message.replace(/\n/g, '<br/>')}</p>`;
+          return;
+        }
+      }
+    </script>
+    <script
+      type="module"
+      src="virtual:/@ai-dev-tools/preview-app.js"
+      onerror="__onViteAppLoadingError(event)"
+    ></script>
+  </body>
+</html>

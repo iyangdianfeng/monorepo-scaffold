@@ -1,0 +1,34 @@
+{
+  "task_id": "enhance-gen-code-with-feature-package-template",
+  "phase": "Phase 5: 创建 Storybook 模板",
+  "session": "4",
+  "timestamp": "2026-01-12T14:00:00Z",
+  "completed_tasks": [
+    "5.1.1 创建 tools/gen-code/src/templates/feature-package/.storybook/main.ts.hbs",
+    "5.1.2 创建 tools/gen-code/src/templates/feature-package/.storybook/preview.ts",
+    "5.2.1 创建 src/components/example/example.tsx.hbs 模板",
+    "5.2.2 创建 src/components/example/example.stories.tsx.hbs 模板",
+    "5.2.3 创建 src/components/example/index.ts 模板"
+  ],
+  "pending_tasks": [],
+  "deferred_tasks": [],
+  "artifacts": {
+    "created": [
+      "tools/gen-code/src/templates/feature-package/.storybook/main.ts.hbs",
+      "tools/gen-code/src/templates/feature-package/.storybook/preview.ts",
+      "tools/gen-code/src/templates/feature-package/src/components/example/example.tsx.hbs",
+      "tools/gen-code/src/templates/feature-package/src/components/example/example.stories.tsx.hbs",
+      "tools/gen-code/src/templates/feature-package/src/components/example/index.ts"
+    ],
+    "modified": [
+      "openspec/changes/enhance-gen-code-with-feature-package-template/tasks.md"
+    ],
+    "deleted": []
+  },
+  "metrics": {
+    "files_processed": 5,
+    "files_limit": 10,
+    "coverage_change": "N/A"
+  },
+  "notes": "本次会话完成了 Phase 5 的全部任务。成功创建了 Storybook 模板文件，包括：1) Storybook 配置模板（.storybook/main.ts.hbs 和 preview.ts），配置与 Phase 2 在 feature-common 中验证的版本一致；2) 示例组件模板（example.tsx.hbs），包含 Handlebars 变量插值 {{config.package.name}}；3) 示例 Stories 模板（example.stories.tsx.hbs），演示了多个 story 示例；4) 组件导出文件（index.ts）。模板文件使用 .hbs 扩展名表示 Handlebars 模板，将在生成时进行变量替换。下一阶段需要实现 feature-package Generator 代码和配置 schema。"
+}

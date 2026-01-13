@@ -1,0 +1,26 @@
+/**
+ * {{config.package.name}} i18n 配置
+ */
+
+import i18n from 'i18next';
+import { useTranslation as useI18nextTranslation } from 'react-i18next';
+
+import zhCN from './locales/zh-CN.json';
+import zhTW from './locales/zh-TW.json';
+import en from './locales/en.json';
+import ja from './locales/ja.json';
+
+const NAMESPACE = '{{config.i18n.namespace}}';
+
+i18n.addResourceBundle('zh-CN', NAMESPACE, zhCN, true, true);
+i18n.addResourceBundle('zh-TW', NAMESPACE, zhTW, true, true);
+i18n.addResourceBundle('en', NAMESPACE, en, true, true);
+i18n.addResourceBundle('ja', NAMESPACE, ja, true, true);
+
+export function useI18n() {
+    return useI18nextTranslation(NAMESPACE);
+}
+
+export { useI18n as useTranslation };
+export { NAMESPACE };
+export default useI18n;

@@ -1,0 +1,45 @@
+{
+  "name": "@ai-dev-tools/message",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Message communication protocol for ai-dev-tools (migrated from Storybook channels)",
+  "keywords": [
+    "message",
+    "channel",
+    "postmessage",
+    "iframe",
+    "communication"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:ci": "vitest run"
+  },
+  "dependencies": {
+    "telejson": "^7.2.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.10.1",
+    "jsdom": "^27.4.0",
+    "tsup": "^8.3.5",
+    "typescript": "~5.9.3",
+    "vitest": "^3.0.1"
+  }
+}

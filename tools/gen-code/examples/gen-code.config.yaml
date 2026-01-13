@@ -1,0 +1,70 @@
+# Gen-App Configuration Example
+#
+# This file demonstrates how to configure the @tools/gen-app CLI tool
+# to generate frontend applications.
+
+# Configuration version
+version: "1.0"
+
+# List of applications to generate
+apps:
+  # Example web application
+  - name: "my-dashboard"
+    type: "web"
+    outputDir: "apps/my-dashboard"
+    
+    config:
+      # Package configuration
+      package:
+        name: "@apps/my-dashboard"
+        version: "0.1.0"
+        description: "My awesome dashboard application"
+        private: true
+      
+      # HTML metadata
+      html:
+        title: "My Dashboard"
+        favicon: "/dashboard-icon.svg"
+        lang: "en"
+      
+      # Environment variables
+      env:
+        development:
+          VITE_API_URL: "http://localhost:3001/api/"
+          VITE_APP_NAME: "My Dashboard (Dev)"
+        production:
+          VITE_API_URL: "/api/"
+          VITE_APP_NAME: "My Dashboard"
+      
+      # Path aliases (optional)
+      alias:
+        "~/": "./src/"
+        "@components/": "./src/components/"
+        "@utils/": "./src/utils/"
+      
+      # Router configuration (optional)
+      router:
+        routesDir: "./src/routes"
+        outputFile: "./routes.ts"
+      
+      # Index route customization (optional)
+      indexRoute:
+        title: "Welcome"
+        description: "Welcome to My Dashboard"
+
+# You can define multiple apps in a single configuration file:
+# 
+# - name: "admin"
+#   type: "web"
+#   outputDir: "apps/admin"
+#   config:
+#     package:
+#       name: "@apps/admin"
+#       version: "0.1.0"
+#     html:
+#       title: "Admin Panel"
+#     env:
+#       development:
+#         VITE_API_URL: "http://localhost:3001/api/"
+#       production:
+#         VITE_API_URL: "/api/"

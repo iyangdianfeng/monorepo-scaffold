@@ -1,0 +1,32 @@
+{
+  "name": "@repo/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./env": "./src/env.ts",
+    "./error": "./src/error.ts"
+  },
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "react": "catalog:react",
+    "zustand": "catalog:zustand",
+    "lucide-react": "catalog:ui-icons"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:react",
+    "@types/node": "catalog:typescript",
+    "typescript": "catalog:typescript",
+    "vite": "catalog:vite"
+  }
+}

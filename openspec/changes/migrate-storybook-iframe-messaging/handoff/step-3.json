@@ -1,0 +1,33 @@
+{
+  "task_id": "migrate-storybook-iframe-messaging",
+  "phase": 3,
+  "session": 4,
+  "timestamp": "2026-01-05T01:12:00Z",
+  "completed_tasks": [
+    "3.1 在 ai-dev-tools-client 中集成 (6 tasks)",
+    "3.2 安全性增强 (3/4 tasks - message signing marked as future)",
+    "3.3 性能优化 (2/3 tasks - serialization caching marked as future)",
+    "3.4 文档编写 (4 tasks)",
+    "3.5 代码审查和重构 (4 tasks)"
+  ],
+  "pending_tasks": [],
+  "artifacts": {
+    "created": [
+      "tools/ai-dev-tools-client/src/preview.tsx",
+      "tools/ai-dev-tools-client/src/components/IframePreview.tsx",
+      "openspec/changes/migrate-storybook-iframe-messaging/INTEGRATION_TEST_GUIDE.md"
+    ],
+    "modified": [
+      "tools/ai-dev-tools-client/vite.config.ts",
+      "tools/ai-dev-tools-client/src/App.tsx",
+      "tools/ai-dev-tools-client/package.json",
+      "tools/ai-dev-tools-message/src/transport/postmessage.ts",
+      "tools/ai-dev-tools-message/README.md",
+      "tools/ai-dev-tools-message/dist/index.js",
+      "tools/ai-dev-tools-message/dist/index.d.ts",
+      "openspec/changes/migrate-storybook-iframe-messaging/tasks.md"
+    ],
+    "deleted": []
+  },
+  "notes": "Phase 3 完成。成功集成两个包到 ai-dev-tools-client，实现完整的 Manager-Preview 双向通信。增强安全性：添加 origin 验证、消息大小限制和开发模式警告。创建完整的集成测试指南和性能测试方法。所有 84 个单元测试通过（39 message + 45 vite-plugin）。TypeScript 严格模式检查通过。文档完善，包含安全最佳实践。任务已完成，准备归档。"
+}

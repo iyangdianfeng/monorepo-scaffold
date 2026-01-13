@@ -1,0 +1,143 @@
+openapi: 3.0.3
+info:
+  title: User API
+  version: 1.0.0
+  description: User management API
+
+servers:
+  - url: https://api.example.com/v1
+
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      summary: List all users
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            x-zod-min: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 10
+            x-zod-min: 1
+            x-zod-max: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+    post:
+      operationId: createUser
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      summary: Get user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            x-zod-format: uuid
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found
+
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - id
+        - email
+        - name
+      properties:
+        id:
+          type: string
+          x-zod-format: uuid
+        email:
+          type: string
+          format: email
+          x-zod-email: true
+        name:
+          type: string
+          x-zod-min: 1
+          x-zod-max: 100
+        age:
+          type: integer
+          x-zod-min: 0
+          x-zod-max: 150
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateUserRequest:
+      type: object
+      required:
+        - email
+        - name
+      properties:
+        email:
+          type: string
+          format: email
+          x-zod-email: true
+        name:
+          type: string
+          x-zod-min: 1
+          x-zod-max: 100
+        age:
+          type: integer
+          x-zod-min: 0
+          x-zod-max: 150
+
+    UserListResponse:
+      type: object
+      required:
+        - data
+        - pagination
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        pagination:
+          type: object
+          required:
+            - page
+            - pageSize
+            - total
+          properties:
+            page:
+              type: integer
+            pageSize:
+              type: integer
+            total:
+              type: integer

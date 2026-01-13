@@ -1,0 +1,40 @@
+{
+  "name": "@tools/gen-code",
+  "version": "0.1.0",
+  "exports": "./src/index.ts",
+  "tasks": {
+    "dev": "deno run --allow-read --allow-write --allow-env --allow-sys=homedir src/index.ts",
+    "compile": "deno compile --allow-read --allow-write --allow-env --allow-sys=homedir --output=bin/gen-code src/index.ts",
+    "test": "deno test --allow-read --allow-write --allow-env --allow-sys=homedir",
+    "check": "deno check src/**/*.ts",
+    "fmt": "deno fmt",
+    "lint": "deno lint",
+    "schema": "deno run --allow-read --allow-write scripts/generate-schema.ts"
+  },
+  "imports": {
+    "@cliffy/command": "jsr:@cliffy/command@^1.0.0-rc.8",
+    "@std/yaml": "jsr:@std/yaml@^1.0.10",
+    "@std/path": "jsr:@std/path@^1.1.4",
+    "@std/fs": "jsr:@std/fs@^1.0.21",
+    "zod": "npm:zod@^3.25.76",
+    "chalk": "npm:chalk@^5.6.2",
+    "ora": "npm:ora@^8.2.0",
+    "handlebars": "npm:handlebars@^4.7.8",
+    "plop": "npm:plop@^4.0.4",
+    "zod-to-json-schema": "npm:zod-to-json-schema@^3.25.1"
+  },
+  "nodeModulesDir": "auto",
+  "fmt": {
+    "useTabs": false,
+    "lineWidth": 80,
+    "indentWidth": 2,
+    "semiColons": true,
+    "singleQuote": true,
+    "proseWrap": "preserve"
+  },
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/config.schema.json",
+  "version": "1.0",
+  "apps": [
+    {
+      "name": "my-dashboard",
+      "type": "web",
+      "outputDir": "apps/my-dashboard",
+      "config": {
+        "package": {
+          "name": "@apps/my-dashboard",
+          "version": "0.1.0",
+          "description": "My awesome dashboard application",
+          "private": true
+        },
+        "html": {
+          "title": "My Dashboard",
+          "favicon": "/dashboard-icon.svg",
+          "lang": "en"
+        },
+        "env": {
+          "development": {
+            "VITE_API_URL": "http://localhost:3001/api/",
+            "VITE_APP_NAME": "My Dashboard (Dev)"
+          },
+          "production": {
+            "VITE_API_URL": "/api/",
+            "VITE_APP_NAME": "My Dashboard"
+          }
+        },
+        "alias": {
+          "~/": "./src/",
+          "@components/": "./src/components/",
+          "@utils/": "./src/utils/"
+        },
+        "router": {
+          "routesDir": "./src/routes",
+          "outputFile": "./routes.ts"
+        },
+        "indexRoute": {
+          "title": "Welcome",
+          "description": "Welcome to My Dashboard"
+        }
+      }
+    }
+  ]
+}

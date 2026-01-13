@@ -1,0 +1,35 @@
+/**
+ * Example component for {{config.package.name}}
+ * 
+ * This is a template component to demonstrate the component structure.
+ * You can delete this and create your own components.
+ */
+
+export interface ExampleProps {
+  /**
+   * The text to display
+   */
+  text?: string;
+  /**
+   * Optional click handler
+   */
+  onClick?: () => void;
+}
+
+/**
+ * Example component
+ */
+export function Example({ text = 'Hello from {{config.package.name}}!', onClick }: ExampleProps) {
+  const styles = {
+    padding: '1rem',
+    border: '1px solid #ccc',
+    borderRadius: '4px',
+    cursor: onClick ? 'pointer' : 'default',
+  };
+
+  return (
+    <div style={styles} onClick={onClick}>
+      {text}
+    </div>
+  );
+}

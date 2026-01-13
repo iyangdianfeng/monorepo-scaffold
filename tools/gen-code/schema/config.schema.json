@@ -1,0 +1,668 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/your-org/gen-code/config.schema.json",
+  "title": "Gen-App Configuration",
+  "description": "Configuration schema for @tools/gen-code - Frontend application generator",
+  "$ref": "#/definitions/GenAppConfig",
+  "definitions": {
+    "GenAppConfig": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$",
+          "errorMessage": {
+            "pattern": "Version must be in format X.Y"
+          },
+          "description": "Configuration version",
+          "markdownDescription": "Configuration version"
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Application name must be lowercase with hyphens"
+                    },
+                    "description": "Application name (lowercase-with-hyphens)",
+                    "markdownDescription": "Application name (lowercase-with-hyphens)"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "web",
+                    "description": "Application type",
+                    "markdownDescription": "Application type"
+                  },
+                  "outputDir": {
+                    "type": "string",
+                    "pattern": "^apps\\/[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Output directory must be in format apps/app-name"
+                    },
+                    "description": "Output directory path",
+                    "markdownDescription": "Output directory path"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "package": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^@[a-z0-9-]+\\/[a-z0-9-]+$",
+                            "errorMessage": {
+                              "pattern": "Package name must be in format @scope/name"
+                            },
+                            "description": "Package name in format @scope/name",
+                            "markdownDescription": "Package name in format @scope/name"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+                            "errorMessage": {
+                              "pattern": "Version must be in semver format (e.g., 0.0.0)"
+                            },
+                            "default": "0.0.0",
+                            "description": "Package version in semver format",
+                            "markdownDescription": "Package version in semver format"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Package description",
+                            "markdownDescription": "Package description"
+                          },
+                          "private": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Whether package is private",
+                            "markdownDescription": "Whether package is private"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "html": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "errorMessage": {
+                              "minLength": "HTML title is required"
+                            },
+                            "description": "Page title",
+                            "markdownDescription": "Page title"
+                          },
+                          "favicon": {
+                            "type": "string",
+                            "default": "/vite.svg",
+                            "description": "Favicon path",
+                            "markdownDescription": "Favicon path"
+                          },
+                          "lang": {
+                            "type": "string",
+                            "default": "en",
+                            "description": "Language code",
+                            "markdownDescription": "Language code"
+                          }
+                        },
+                        "required": [
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "env": {
+                        "type": "object",
+                        "properties": {
+                          "development": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            },
+                            "description": "Development environment variables",
+                            "markdownDescription": "Development environment variables"
+                          },
+                          "production": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            },
+                            "description": "Production environment variables",
+                            "markdownDescription": "Production environment variables"
+                          }
+                        },
+                        "required": [
+                          "development",
+                          "production"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "alias": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "default": {
+                          "~/": "./src/"
+                        },
+                        "description": "Path aliases",
+                        "markdownDescription": "Path aliases"
+                      },
+                      "router": {
+                        "type": "object",
+                        "properties": {
+                          "routesDir": {
+                            "type": "string",
+                            "default": "./src/routes",
+                            "description": "Routes directory path",
+                            "markdownDescription": "Routes directory path"
+                          },
+                          "outputFile": {
+                            "type": "string",
+                            "default": "./routes.ts",
+                            "description": "Output file path for generated routes",
+                            "markdownDescription": "Output file path for generated routes"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "indexRoute": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "description": "Index route title",
+                            "markdownDescription": "Index route title"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Index route description",
+                            "markdownDescription": "Index route description"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "package",
+                      "html",
+                      "env"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "outputDir",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Package name must be lowercase with hyphens"
+                    },
+                    "description": "Package name (lowercase-with-hyphens)",
+                    "markdownDescription": "Package name (lowercase-with-hyphens)"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "feature-package",
+                    "description": "Package type",
+                    "markdownDescription": "Package type"
+                  },
+                  "outputDir": {
+                    "type": "string",
+                    "pattern": "^packages\\/feature-[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Output directory must be in format packages/feature-xxx"
+                    },
+                    "description": "Output directory path",
+                    "markdownDescription": "Output directory path"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "package": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^@feature\\/[a-z0-9-]+$",
+                            "errorMessage": {
+                              "pattern": "Package name must be in format @feature/xxx"
+                            },
+                            "description": "Package name in format @feature/xxx",
+                            "markdownDescription": "Package name in format @feature/xxx"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+                            "errorMessage": {
+                              "pattern": "Version must be in semver format (e.g., 0.0.1)"
+                            },
+                            "default": "0.0.1",
+                            "description": "Package version in semver format",
+                            "markdownDescription": "Package version in semver format"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Package description",
+                            "markdownDescription": "Package description"
+                          },
+                          "private": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Whether package is private",
+                            "markdownDescription": "Whether package is private"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "i18n": {
+                        "type": "object",
+                        "properties": {
+                          "namespace": {
+                            "type": "string",
+                            "pattern": "^@feature\\/[a-z0-9-]+$",
+                            "errorMessage": {
+                              "pattern": "i18n namespace must be in format @feature/xxx"
+                            },
+                            "description": "i18n namespace (e.g., @feature/auth)",
+                            "markdownDescription": "i18n namespace (e.g., @feature/auth)"
+                          }
+                        },
+                        "required": [
+                          "namespace"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "api": {
+                        "type": "object",
+                        "properties": {
+                          "includeHttp": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Include HTTP API module",
+                            "markdownDescription": "Include HTTP API module"
+                          },
+                          "includeWebSocket": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Include WebSocket API module",
+                            "markdownDescription": "Include WebSocket API module"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "package",
+                      "i18n"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "outputDir",
+                  "config"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1,
+          "errorMessage": {
+            "minItems": "At least one package must be defined"
+          },
+          "description": "Array of packages to generate (apps or feature packages)",
+          "markdownDescription": "Array of packages to generate (apps or feature packages)"
+        },
+        "apps": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Application name must be lowercase with hyphens"
+                    },
+                    "description": "Application name (lowercase-with-hyphens)",
+                    "markdownDescription": "Application name (lowercase-with-hyphens)"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "web",
+                    "description": "Application type",
+                    "markdownDescription": "Application type"
+                  },
+                  "outputDir": {
+                    "type": "string",
+                    "pattern": "^apps\\/[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Output directory must be in format apps/app-name"
+                    },
+                    "description": "Output directory path",
+                    "markdownDescription": "Output directory path"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "package": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^@[a-z0-9-]+\\/[a-z0-9-]+$",
+                            "errorMessage": {
+                              "pattern": "Package name must be in format @scope/name"
+                            },
+                            "description": "Package name in format @scope/name",
+                            "markdownDescription": "Package name in format @scope/name"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+                            "errorMessage": {
+                              "pattern": "Version must be in semver format (e.g., 0.0.0)"
+                            },
+                            "default": "0.0.0",
+                            "description": "Package version in semver format",
+                            "markdownDescription": "Package version in semver format"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Package description",
+                            "markdownDescription": "Package description"
+                          },
+                          "private": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Whether package is private",
+                            "markdownDescription": "Whether package is private"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "html": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "errorMessage": {
+                              "minLength": "HTML title is required"
+                            },
+                            "description": "Page title",
+                            "markdownDescription": "Page title"
+                          },
+                          "favicon": {
+                            "type": "string",
+                            "default": "/vite.svg",
+                            "description": "Favicon path",
+                            "markdownDescription": "Favicon path"
+                          },
+                          "lang": {
+                            "type": "string",
+                            "default": "en",
+                            "description": "Language code",
+                            "markdownDescription": "Language code"
+                          }
+                        },
+                        "required": [
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "env": {
+                        "type": "object",
+                        "properties": {
+                          "development": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            },
+                            "description": "Development environment variables",
+                            "markdownDescription": "Development environment variables"
+                          },
+                          "production": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            },
+                            "description": "Production environment variables",
+                            "markdownDescription": "Production environment variables"
+                          }
+                        },
+                        "required": [
+                          "development",
+                          "production"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "alias": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "default": {
+                          "~/": "./src/"
+                        },
+                        "description": "Path aliases",
+                        "markdownDescription": "Path aliases"
+                      },
+                      "router": {
+                        "type": "object",
+                        "properties": {
+                          "routesDir": {
+                            "type": "string",
+                            "default": "./src/routes",
+                            "description": "Routes directory path",
+                            "markdownDescription": "Routes directory path"
+                          },
+                          "outputFile": {
+                            "type": "string",
+                            "default": "./routes.ts",
+                            "description": "Output file path for generated routes",
+                            "markdownDescription": "Output file path for generated routes"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "indexRoute": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "description": "Index route title",
+                            "markdownDescription": "Index route title"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Index route description",
+                            "markdownDescription": "Index route description"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "package",
+                      "html",
+                      "env"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "outputDir",
+                  "config"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Package name must be lowercase with hyphens"
+                    },
+                    "description": "Package name (lowercase-with-hyphens)",
+                    "markdownDescription": "Package name (lowercase-with-hyphens)"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "feature-package",
+                    "description": "Package type",
+                    "markdownDescription": "Package type"
+                  },
+                  "outputDir": {
+                    "type": "string",
+                    "pattern": "^packages\\/feature-[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "Output directory must be in format packages/feature-xxx"
+                    },
+                    "description": "Output directory path",
+                    "markdownDescription": "Output directory path"
+                  },
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "package": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "pattern": "^@feature\\/[a-z0-9-]+$",
+                            "errorMessage": {
+                              "pattern": "Package name must be in format @feature/xxx"
+                            },
+                            "description": "Package name in format @feature/xxx",
+                            "markdownDescription": "Package name in format @feature/xxx"
+                          },
+                          "version": {
+                            "type": "string",
+                            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+                            "errorMessage": {
+                              "pattern": "Version must be in semver format (e.g., 0.0.1)"
+                            },
+                            "default": "0.0.1",
+                            "description": "Package version in semver format",
+                            "markdownDescription": "Package version in semver format"
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Package description",
+                            "markdownDescription": "Package description"
+                          },
+                          "private": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Whether package is private",
+                            "markdownDescription": "Whether package is private"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "i18n": {
+                        "type": "object",
+                        "properties": {
+                          "namespace": {
+                            "type": "string",
+                            "pattern": "^@feature\\/[a-z0-9-]+$",
+                            "errorMessage": {
+                              "pattern": "i18n namespace must be in format @feature/xxx"
+                            },
+                            "description": "i18n namespace (e.g., @feature/auth)",
+                            "markdownDescription": "i18n namespace (e.g., @feature/auth)"
+                          }
+                        },
+                        "required": [
+                          "namespace"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "api": {
+                        "type": "object",
+                        "properties": {
+                          "includeHttp": {
+                            "type": "boolean",
+                            "default": true,
+                            "description": "Include HTTP API module",
+                            "markdownDescription": "Include HTTP API module"
+                          },
+                          "includeWebSocket": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "Include WebSocket API module",
+                            "markdownDescription": "Include WebSocket API module"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "package",
+                      "i18n"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name",
+                  "type",
+                  "outputDir",
+                  "config"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "description": "Deprecated: use \"packages\" instead",
+          "markdownDescription": "Deprecated: use \"packages\" instead"
+        }
+      },
+      "required": [
+        "version",
+        "packages"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

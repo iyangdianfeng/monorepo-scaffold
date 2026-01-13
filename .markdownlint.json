@@ -1,0 +1,35 @@
+{
+  "default": true,
+  "MD003": {
+    "style": "atx"
+  }, // 标题使用 # 风格
+  "MD004": {
+    "style": "dash"
+  }, // 无序列表使用 - 风格
+  "MD007": {
+    "indent": 2
+  }, // 列表缩进为 2 个空格
+  "MD013": {
+    "line_length": 2000
+  }, // 每行最大长度 2000 字符
+  "MD014": true, // 允许行内 HTML（如 <br>）
+  "MD022": true, // 标题上方必须空一行
+  "MD023": true, // # 与标题之间必须有一个空格
+  "MD024": {
+    "siblings_only": false
+  }, // 禁止同级标题重复，除非层级不同
+  "MD025": true, // 文档只能有一个一级标题
+  "MD026": true, // 标题中不要以标点结尾
+  "MD029": {
+    "style": "ordered"
+  }, // 有序列表应按序号递增
+  "MD030": {
+    "ul_single": 1,
+    "ol_single": 1
+  }, // 列表之间空行
+  "MD033": true, // 允许内联 HTML
+  "MD036": false, // 避免强调元素用在标题中
+  "MD041": false, // 文档首行必须是一级标题
+  "MD040": false,
+  "MD060": false
+}

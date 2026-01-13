@@ -1,0 +1,39 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { Example } from './example';
+
+const meta: Meta<typeof Example> = {
+  component: Example,
+  title: '{{config.package.name}}/Example',
+  tags: ['autodocs'],
+};
+
+export default meta;
+type Story = StoryObj<typeof Example>;
+
+/**
+ * Default example story
+ */
+export const Default: Story = {
+  args: {
+    text: 'Hello from {{config.package.name}}!',
+  },
+};
+
+/**
+ * Custom text example
+ */
+export const CustomText: Story = {
+  args: {
+    text: 'This is a custom example',
+  },
+};
+
+/**
+ * Clickable example
+ */
+export const Clickable: Story = {
+  args: {
+    text: 'Click me!',
+    onClick: () => alert('Clicked!'),
+  },
+};

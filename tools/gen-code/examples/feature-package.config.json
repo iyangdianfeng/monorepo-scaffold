@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/config.schema.json",
+  "version": "1.0",
+  "packages": [
+    {
+      "name": "feature-auth",
+      "type": "feature-package",
+      "outputDir": "packages/feature-auth",
+      "config": {
+        "package": {
+          "name": "@feature/auth",
+          "version": "0.0.1",
+          "description": "User authentication feature package",
+          "private": true
+        },
+        "i18n": {
+          "namespace": "@feature/auth"
+        },
+        "api": {
+          "includeHttp": true,
+          "includeWebSocket": false
+        }
+      }
+    }
+  ]
+}

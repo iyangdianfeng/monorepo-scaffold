@@ -1,0 +1,39 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import tailwindcss from "@tailwindcss/vite";
+import path from "path";
+import { vitePluginRouter } from "@tools/vite-plugin-router";
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    vitePluginRouter({
+      routesDir: "{{config.router.routesDir}}",
+      outputFile: "{{config.router.outputFile}}",
+      prettier: {
+        enabled: true,
+      },
+    }),
+    tanstackRouter({
+      target: "react",
+      autoCodeSplitting: true,
+      virtualRouteConfig: "{{config.router.outputFile}}",
+      routesDirectory: "{{config.router.routesDir}}",
+    }),
+    react({
+      include: /\.(mdx?|jsx?|tsx?)$/,
+      babel: {
+        plugins: [["babel-plugin-react-compiler"]],
+      },
+    }),
+    tailwindcss(),
+  ],
+  resolve: {
+    alias: {
+{{#each config.alias}}
+      "{{@key}}": `${path.resolve(__dirname, "{{this}}")}`,
+{{/each}}
+    },
+  },
+});

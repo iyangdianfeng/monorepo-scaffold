@@ -1,0 +1,37 @@
+{
+  "task_id": "add-gen-openapi-tool",
+  "phase": "Phase 3: Mock & Client Generators - Fix",
+  "session": "Session 3 (continued)",
+  "timestamp": "2026-01-09T11:00:00+08:00",
+  "completed_tasks": [
+    "Fix Client Generator middleware import logic",
+    "Change from runtime try-catch to build-time file existence check",
+    "Add rootPath parameter to ClientGeneratorOptions",
+    "Update main.ts to pass rootPath to client generator",
+    "Test with and without middleware files",
+    "Verify generated code uses static imports when middleware exists"
+  ],
+  "pending_tasks": [
+    "Phase 4: Integration & Polish - Check and preserve _base.* files",
+    "Phase 4: Integration & Polish - Unit tests for generators",
+    "Phase 4: Integration & Polish - Example user module verification",
+    "Phase 5: Documentation & Release - Update README",
+    "Phase 5: Documentation & Release - Add to root package.json scripts"
+  ],
+  "deferred_tasks": [],
+  "artifacts": {
+    "created": [],
+    "modified": [
+      "tools/gen-openapi/src/generators/client.ts",
+      "tools/gen-openapi/src/main.ts",
+      "openspec/changes/add-gen-openapi-tool/SESSION_SUMMARY.md"
+    ],
+    "deleted": []
+  },
+  "metrics": {
+    "files_processed": 2,
+    "files_limit": 10,
+    "coverage_change": "N/A"
+  },
+  "notes": "Fixed middleware import logic based on user feedback. Changed from runtime dynamic import with try-catch to build-time file existence check. Now generates clean static imports only when middleware files actually exist. This produces cleaner code and better matches user expectations."
+}

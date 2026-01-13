@@ -1,0 +1,49 @@
+{
+  "name": "@repo/ui",
+  "version": "1.0.0",
+  "description": "Shared UI component library for all tenants",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./theme": {
+      "types": "./src/theme/index.ts",
+      "import": "./src/theme/index.ts"
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "storybook": "storybook dev -p 6007",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@mui/material": "catalog:mui",
+    "@mui/icons-material": "catalog:mui",
+    "@emotion/react": "catalog:mui",
+    "@emotion/styled": "catalog:mui",
+    "@mui/x-data-grid": "catalog:mui",
+    "@mui/x-date-pickers": "catalog:mui",
+    "framer-motion": "catalog:framer",
+    "motion": "catalog:framer",
+    "clsx": "catalog:ui-utils",
+    "lucide-react": "^0.554.0",
+    "@repo/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:react",
+    "@types/react-dom": "catalog:react",
+    "@types/node": "catalog:typescript",
+    "typescript": "catalog:typescript",
+    "@storybook/react": "^8.6.15",
+    "@storybook/react-vite": "^8.6.15",
+    "@storybook/addon-essentials": "^8.6.15",
+    "storybook": "^8.6.15"
+  }
+}
